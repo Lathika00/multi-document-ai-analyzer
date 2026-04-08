@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CDMIRP — Cognitive Document Intelligence</title>
+<link rel="icon" href="data:,📄"> 
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div class="logo">
+      <div class="logo-row">
+        <div class="logo-icon">📄</div>
+        <div>
+          <div class="logo-mark">CDMIRP</div>
+          <div class="logo-sub">doc intelligence platform</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-lbl">General</div>
+      <button class="nv on" data-view="home">
+        <div class="ni">🏠</div><span class="nv-lbl">Home</span>
+      </button>
+      <button class="nv" data-view="upload">
+        <div class="ni">⬆</div><span class="nv-lbl">Upload & Compress</span>
+      </button>
+
+      <div class="nav-lbl">Analysis</div>
+      <button class="nv" data-view="summary">
+        <div class="ni">📋</div><span class="nv-lbl">Smart Summary</span>
+      </button>
+      <button class="nv" data-view="contradict">
+        <div class="ni">⚡</div><span class="nv-lbl">Contradictions</span>
+      </button>
+      <button class="nv" data-view="risk">
+        <div class="ni">🎯</div><span class="nv-lbl">Clause Risk Radar</span>
+        <span class="nv-badge">NEW</span>
+      </button>
+      <button class="nv" data-view="heatmap">
+        <div class="ni">🗺</div><span class="nv-lbl">Concept Heatmap</span>
+        <span class="nv-badge">NEW</span>
+      </button>
+
+      <div class="nav-lbl">Assistant</div>
+      <button class="nv" data-view="qa">
+        <div class="ni">💬</div><span class="nv-lbl">Deep Q&amp;A</span>
+      </button>
+    </nav>
+
+    <div id="sideDoc"></div>
+
+    <div class="side-bot">
+      <button class="hist-btn" onclick="HistoryPanel.open()">
+        <span>🕓</span><span>Recent Files</span>
+      </button>
+      <div class="theme-btn" onclick="Theme.toggle()">
+        <span>🌙 Dark Mode</span>
+        <div class="tgl-sw" id="themeSwitch"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-title" id="tbTitle">Home</div>
+      <div class="tb-right">
+        <div class="status-pill"><div class="pulse"></div>AI READY</div>
+      </div>
+    </header>
+    <div class="content" id="mainArea"></div>
+  </div>
+</div>
+
+<!-- History panel -->
+<div class="hist-overlay" id="histOverlay" onclick="HistoryPanel.bgClick(event)">
+  <div class="hist-panel">
+    <div class="hist-hdr">
+      <div class="hist-title">📁 Recent Files</div>
+      <button class="btn" onclick="HistoryPanel.close()">✕ Close</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+  </div>
+</div>
+
+<input type="file" id="fileIn" accept=".pdf,.docx,.doc,.txt,.csv,.json,.md" multiple/>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# CDMIRP — Python dependencies
+# pip install -r requirements.txt
+
+# Web framework
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# HTTP client (HuggingFace API calls)
+requests>=2.31.0
+
+# RAG — local embeddings + vector index
+sentence-transformers>=2.7.0
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+
+# Document extraction
+pdfplumber>=0.10.0
+python-docx>=1.1.0
