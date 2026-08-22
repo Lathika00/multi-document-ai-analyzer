@@ -128,4 +128,33 @@ The retrieval component was evaluated using **10 test cases**.
 - **Chunk size:** 800 characters
 - **Chunk overlap:** 150 characters
 
-> These results represent the 10 evaluation cases used for this project and are not intended as a universal benchmark.
+> These results represent the 10 evaluation cases used for this project and are not intended as a universal benchmark
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend
+- Python
+- Flask
+- Sentence Transformers
+- FAISS
+- NumPy
+
+### Frontend
+- HTML
+- CSS
+- JavaScript
+
+### AI / NLP
+- Retrieval-Augmented Generation (RAG)
+- Sentence Embeddings
+- Semantic Search
+- Hugging Face Inference API
+- `google/flan-t5-large`
+
+### Evaluation
+- Precision@5
+- Recall@5
+- MRR
+- Retrieval Latency
