@@ -72,7 +72,6 @@ A multi-document AI analysis platform that combines **Retrieval-Augmented Genera
                  └─────────────────┘
 
 ---
-
 ## 🔍 RAG Pipeline
 
 ```text
