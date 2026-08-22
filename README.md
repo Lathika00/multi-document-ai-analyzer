@@ -72,7 +72,7 @@ A multi-document AI analysis platform that combines **Retrieval-Augmented Genera
                  └─────────────────┘
 
 ---
-## 🔍 RAG Pipeline
+### 🔍 RAG Pipeline
 
 ```text
 User Query
@@ -108,7 +108,7 @@ Contextual Answer
 
 ---
 
-## 📊 RAG Evaluation
+### 📊 RAG Evaluation
 
 The retrieval component was evaluated using **10 test cases**.
 
@@ -131,7 +131,7 @@ The retrieval component was evaluated using **10 test cases**.
 
 ---
 
-## 🛠️ Technology Stack
+###🛠️ Technology Stack
 
 ### Backend
 - Python
