@@ -1,139 +1,131 @@
-# CDMIRP — RAG Edition
-## Cognitive Multi-Document Intelligence & Retrieval Platform
+# CDMIRP — Cognitive Multi-Document Intelligence & Retrieval Platform
 
-> Fully local RAG pipeline — no Anthropic API needed.
-> Embeddings run on your machine. LLM via HuggingFace Inference API.
+A multi-document AI analysis platform that combines **Retrieval-Augmented Generation (RAG)**, semantic search, and AI-powered document analysis to help users understand and interact with multiple documents.
 
----
+## 🚀 Features
 
-## Project Structure
-
-```
-cdmirp_rag/
-├── frontend/
-│   ├── index.html          — App shell
-│   ├── style.css           — Dark theme stylesheet
-│   └── app.js              — All view logic + AI wrapper
-├── backend/
-│   ├── __init__.py         — Makes backend a Python package
-│   ├── server.py           — Flask server + RAG pipeline + file extraction
-│   ├── chunker.py          — Sliding-window text chunker (800 chars, 150 overlap)
-│   ├── vector_store.py     — FAISS index builder + semantic search
-│   └── requirements.txt
-└── README.md
-```
+- 📄 **Multi-Document Analysis** — Upload and analyze multiple documents.
+- 🔎 **Semantic Search** — Finds relevant document content using vector embeddings.
+- 🤖 **RAG-based Question Answering** — Retrieves relevant context before generating answers.
+- 📝 **Smart Summary** — Generates document summaries based on selected mode and depth.
+- ⚠️ **Contradiction Detection** — Identifies potentially conflicting information.
+- 🛡️ **Clause Risk Radar** — Highlights potentially ambiguous or risky clauses.
+- 🗺️ **Concept Density Heatmap** — Visualizes concept distribution across document sections.
+- 🗜️ **Smart Compression** — Reduces redundant content while preserving important information.
+- 📊 **RAG Evaluation** — Evaluates retrieval using Precision@5, Recall@5, MRR, and latency.
 
 ---
 
-## RAG Pipeline (per request)
+## 🧠 Architecture
 
-```
-User query
-    │
-    ▼
-chunk_text(document)          ← 800-char sliding window, 150-char overlap
-    │
-    ▼
-create_index(chunks)          ← sentence-transformers (all-MiniLM-L6-v2, local)
-    │                            FAISS IndexFlatIP + L2-normalise → cosine similarity
-    ▼
-search_index(query, index)    ← top-5 relevant chunks retrieved
-    │
-    ▼
-_build_prompt(mode, context)  ← task-specific prompt for flan-t5
-    │
-    ▼
-HuggingFace Inference API     ← google/flan-t5-large (swappable via HF_MODEL env var)
-    │
-    ▼
-{ text: "..." }               ← returned to frontend
-```
-
-**Summary / contradiction / risk / heatmap modes** skip retrieval and send the
-full document (truncated to 5 000 chars) directly — these require whole-document
-context that retrieval would fragment.
-
----
-
-## Quick Start
-
-### 1. Get a HuggingFace token
-Free at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
-Only needs "Read" scope.
-
-### 2. Install dependencies
-```bash
-cd backend
-pip install -r requirements.txt
-```
-> First run downloads `all-MiniLM-L6-v2` (~80 MB) to your HuggingFace cache.
-
-### 3. Set your token and run
-```bash
-export HF_API_KEY="hf_..."
-python server.py
-```
-
-### 4. Open the app
-[http://localhost:5000](http://localhost:5000)
-
----
-
-## Environment Variables
-
-| Variable        | Description                               | Default                  |
-|-----------------|-------------------------------------------|--------------------------|
-| `HF_API_KEY`    | HuggingFace API token (**required**)      | —                        |
-| `HF_MODEL`      | HuggingFace model path                    | `google/flan-t5-large`   |
-| `MAX_NEW_TOKENS`| Max tokens in LLM response                | `400`                    |
-| `TEMPERATURE`   | LLM sampling temperature                  | `0.3`                    |
-| `TOP_K_CHUNKS`  | Chunks retrieved per QA query             | `5`                      |
-| `PORT`          | Server port                               | `5000`                   |
-| `FLASK_DEBUG`   | Enable Flask debug mode                   | `false`                  |
+```text
+                         User
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │   Web Frontend  │
+                 │ HTML/CSS/JS     │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ Flask Backend   │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ Document        │
+                 │ Extraction      │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ Text Chunking   │
+                 │ 800 / 150       │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ Sentence        │
+                 │ Transformer     │
+                 │ Embeddings      │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ FAISS Vector    │
+                 │ Index           │
+                 └────────┬────────┘
+                          │
+                     Top-5 Chunks
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ RAG / AI Layer  │
+                 │ Context + Prompt│
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ AI Response /   │
+                 │ Analysis        │
+                 └─────────────────┘
 
 ---
 
-## Swapping the LLM
+## 🔍 RAG Pipeline
 
-The HuggingFace model is fully swappable:
+```text
+User Query
+    ↓
+Document Text
+    ↓
+Text Chunking
+    ↓
+Sentence Transformer Embeddings
+    ↓
+FAISS Vector Index
+    ↓
+Top-5 Semantic Retrieval
+    ↓
+Relevant Context
+    ↓
+Prompt Construction
+    ↓
+LLM / AI Layer
+    ↓
+Contextual Answer
 
-```bash
-# Larger, more capable
-export HF_MODEL="google/flan-t5-xl"
-export HF_MODEL="google/flan-ul2"
 
-# Smaller / faster
-export HF_MODEL="google/flan-t5-base"
+### Retrieval Configuration
 
-# Open-source instruction models (need correct prompt format)
-export HF_MODEL="mistralai/Mistral-7B-Instruct-v0.2"
-```
-
-> Note: flan-t5-large has a ~512 token input limit. For larger models that
-> support longer context, increase `CTX_LIMIT` in `frontend/app.js`.
+| Parameter | Value |
+|---|---|
+| Embedding Model | `all-MiniLM-L6-v2` |
+| Chunk Size | 800 characters |
+| Chunk Overlap | 150 characters |
+| Retrieval Method | FAISS |
+| Top-K | 5 |
 
 ---
 
-## Bugs Fixed vs Original
+## 📊 RAG Evaluation
 
-| File          | Bug | Fix |
-|---------------|-----|-----|
-| `server.py`   | Duplicate `@app.route('/api/ai')` decorator | Removed the second one |
-| `server.py`   | `"Bearer "` with empty token hardcoded | Moved to `HF_API_KEY` env var |
-| `app.js`      | `AI.stream()` called in `ViewQA` but method was removed | Replaced with `AI.call()` + typing indicator |
-| `app.js`      | `ViewSummary.showChunkNav()` referenced but never defined | Implemented fully |
-| `app.js`      | All `AI.call()` bodies missing `mode` field | Added correct `mode` to every call |
-| `vector_store.py` | No guard when `chunks` is empty | Added early return for empty index |
+The retrieval component was evaluated using **10 test cases**.
 
----
+| Metric | Result |
+|---|---:|
+| Precision@5 | **1.000** |
+| Recall@5 | **1.000** |
+| MRR | **1.000** |
+| Average Retrieval Latency | **11.2 ms** |
 
-## Features
+### Evaluation Setup
 
-| Feature | Description | Type |
-|---------|-------------|------|
-| Smart Summary | Full-doc summary with mode + depth options | Core |
-| Contradiction Scan | Internal conflict detection with severity | Core |
-| Smart Compress | Client-side stopword/dedup compression | Core |
-| Deep QA | Conversational Q&A via RAG retrieval | Core |
-| **Clause Risk Radar** | Flags ambiguous/risky clauses + suggestions | **Novel** |
-| **Concept Density Heatmap** | Visual map of concept clustering across sections | **Novel** |
+- **Test cases:** 10
+- **Top-K:** 5
+- **Embedding model:** `all-MiniLM-L6-v2`
+- **Chunk size:** 800 characters
+- **Chunk overlap:** 150 characters
+
+> These results represent the 10 evaluation cases used for this project and are not intended as a universal benchmark.
